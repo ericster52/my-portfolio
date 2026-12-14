@@ -1,46 +1,22 @@
-import './App.css'
-import otterPic from './assets/otter.jpg'
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Home from './pages/Home'
+import About from './pages/About'
+import Work from './pages/Work'
+import Resume from './pages/Resume'
 
 function App() {
-
-  const yourName = "Eric Truong";
-
-  const currentYear = 2026;
-
-  const favoriteColor = "Green";
-
-
   return (
-
-    <div>
-
-      <h1>Hello, React!</h1>
-
-      <h2>My name is {yourName}</h2>
-
-      <p> Im learning react in {currentYear}.</p>
-
-      <p>This is my first React component!</p>
-      <h2> What I am excited to build:</h2>
-      
-        <ul>
-          <li>An interactive dashboard</li>
-          <li>A task manager</li>
-          <li>A weather app</li>
-          </ul>
-          <p> my favorite color is {favoriteColor}</p>
-          
-      <img 
-        className ="profile-image"
-        src = {otterPic}
-        alt = "otter"
-        />
-
-    </div>
-
-  );
-
+    <HashRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/resume" element={<Resume />} />
+      </Routes>
+    </HashRouter>
+  )
 }
 
-
-export default App;
+export default App
